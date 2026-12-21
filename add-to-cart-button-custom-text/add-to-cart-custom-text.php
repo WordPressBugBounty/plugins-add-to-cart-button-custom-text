@@ -7,14 +7,14 @@
  * Plugin URI: 				https://www.enriquejros.com/plugins/
  * Author: 					Enrique J. Ros
  * Author URI: 				https://www.enriquejros.com/
- * Version: 				4.1.0
+ * Version: 				4.1.1
  * Text Domain: 			add-to-cart-custom-text
  * Domain Path: 			/lang/
- * Requires at least:		6.0
- * Tested up to:			6.9
- * Requires PHP: 			7.3
+ * Requires at least:		6.5
+ * Tested up to:			7.3
+ * Requires PHP: 			7.4
  * WC requires at least:	9.0
- * WC tested up to: 		10.3
+ * WC tested up to: 		11.4
  * Requires Plugins:		woocommerce
  * License: 				GNU General Public License v2 or later
  * License URI: 			http://www.gnu.org/licenses/gpl-2.0.html
@@ -27,7 +27,7 @@
  */
 
 /*
-    Copyright 2016 - 2025 Enrique J. Ros (email: enrique@enriquejros.com)
+    Copyright 2016 - 2026 Enrique J. Ros (email: enrique@enriquejros.com)
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 
@@ -77,7 +77,7 @@ if (!class_exists ('Plugin_EJR_Add_To_Cart')) :
 
 		public function __clone () {
 
-			_doing_it_wrong (__FUNCTION__, sprintf (__('You cannot clone instances of %s.', 'add-to-cart-custom-text'), get_class ($this)), '2.1.2');
+			_doing_it_wrong (__FUNCTION__, sprintf (esc_html__('You cannot clone instances of %s.', 'add-to-cart-custom-text'), get_class ($this)), '2.1.2');
 			}
 
 		public function carga_archivos () {
@@ -94,7 +94,7 @@ if (!class_exists ('Plugin_EJR_Add_To_Cart')) :
 
 		public function arranca_plugin () {
 			
-			$this->nombre = __('Add to Cart Button Custom Text', 'add-to-cart-custom-text');
+			$this->nombre = esc_html__('Add to Cart Button Custom Text', 'add-to-cart-custom-text');
 
 			foreach ($this->clases as $clase)
 				new $clase;
@@ -106,8 +106,8 @@ if (!class_exists ('Plugin_EJR_Add_To_Cart')) :
 
 				?>
 					<div class="updated notice is-dismissible woocommerce-message">
-						<p><?php printf (__('Thanks for using %s. Go to the settings page to configure the plugin.', 'add-to-cart-custom-text'), '<i>' . $this->nombre . '</i>' ); ?></p>
-						<p><?php printf ('<a href="%s" class="button button-primary">%s</a>', $this->gestor, __('Settings')); ?></p>
+						<p><?php printf (esc_html__('Thanks for using %s. Go to the settings page to configure the plugin.', 'add-to-cart-custom-text'), $this->nombre); ?></p>
+						<p><?php printf ('<a href="%s" class="button button-primary">%s</a>', $this->gestor, esc_html__('Settings', 'default')); ?></p>
 					</div>
 				<?php
 				}
@@ -120,7 +120,7 @@ if (!class_exists ('Plugin_EJR_Add_To_Cart')) :
 
 			if ($addtocart == $plugin) {
 
-				$enlaces['settings'] = '<a href="' . $this->gestor . '">' . __('Settings') . '</a>';
+				$enlaces['settings'] = '<a href="' . $this->gestor . '">' . esc_html__('Settings', 'default') . '</a>';
 				$damelinks = array_merge ($enlaces, $damelinks);
 				}
 			
